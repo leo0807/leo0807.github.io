@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { HeroScene, RoomStudioStage } from '@/components/scene/hero-scene';
+import { Orbit } from '@/components/site/orbit';
 import { MusicPlayer } from '@/components/site/music-player';
 import { ProjectCard } from '@/components/site/project-card';
 import { SectionHeading } from '@/components/site/section-heading';
@@ -55,17 +56,11 @@ export function PortfolioHome({
   const sectionLinks = useMemo(
     () => [
       { id: 'hero-intro', label: locale === 'zh' ? '首屏' : 'Hero' },
-      { id: 'showcase', label: locale === 'zh' ? '展示' : 'Showcase' },
-      { id: 'about', label: locale === 'zh' ? '简介' : 'About' },
-      { id: 'testimonials', label: locale === 'zh' ? '推荐语' : 'Testimonials' },
-      { id: 'metrics', label: locale === 'zh' ? '指标' : 'Metrics' },
-      { id: 'timeline', label: locale === 'zh' ? '时间线' : 'Timeline' },
-      { id: 'now', label: locale === 'zh' ? 'Now' : 'Now' },
+      { id: 'studio', label: locale === 'zh' ? '工作室' : 'Studio' },
       { id: 'skills', label: locale === 'zh' ? '技能' : 'Skills' },
-      { id: 'services', label: locale === 'zh' ? '服务' : 'Services' },
-      { id: 'signals', label: locale === 'zh' ? '信号' : 'Signals' },
       { id: 'blog', label: locale === 'zh' ? '博客' : 'Blog' },
       { id: 'featured', label: locale === 'zh' ? '项目' : 'Projects' },
+      { id: 'about', label: locale === 'zh' ? '关于' : 'About' },
       { id: 'contact', label: locale === 'zh' ? '联系' : 'Contact' },
     ],
     [locale],
@@ -272,6 +267,7 @@ export function PortfolioHome({
                   {content.hero.resumeChinese}
                 </button>
               </div>
+              <Orbit locale={locale} />
             </div>
 
             <aside className="surface hero-profile">

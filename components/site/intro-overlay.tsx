@@ -20,7 +20,7 @@ export function IntroOverlay({ locale }: IntroOverlayProps) {
       setProgress(0);
       setVisible(true);
       const startedAt = performance.now();
-      const duration = 1900;
+      const duration = 1400;
       let frame = 0;
 
       const tick = (now: number) => {
@@ -65,16 +65,14 @@ export function IntroOverlay({ locale }: IntroOverlayProps) {
       <div className="intro-overlay__content">
         <div className="intro-overlay__topline">
           <span>JZ / 26</span>
-          <span>{locale === 'zh' ? '作品集正在启动' : 'Portfolio boot sequence'}</span>
+          <span>{locale === 'zh' ? '启动中' : 'Loading'}</span>
         </div>
         <div className="intro-overlay__title-wrap">
           <p className="intro-overlay__eyebrow">Full-stack AI engineer</p>
           <h1>
             JUNXU <em>ZHANG</em>
           </h1>
-          <p className="intro-overlay__subline">
-            {locale === 'zh' ? 'LLM systems / product interfaces / 3D experiments' : 'LLM systems / product interfaces / 3D experiments'}
-          </p>
+          <p className="intro-overlay__subline">LLM systems / product interfaces / 3D experiments</p>
         </div>
         <div className="intro-overlay__footer">
           <div className="intro-overlay__progress" aria-hidden="true">

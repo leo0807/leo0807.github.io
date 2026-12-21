@@ -1644,7 +1644,16 @@ export function RoomStudioStage({
           <PointerOrb pointer={pointer} />
           <ScanBeam displayMode={displayMode} activeSlug={null} />
         </Suspense>
-        <OrbitControls enableZoom={false} enablePan={false} enableRotate enableDamping dampingFactor={0.08} autoRotate autoRotateSpeed={0.15} />
+        <OrbitControls
+          enableZoom
+          minDistance={6.4}
+          maxDistance={10.2}
+          enablePan={false}
+          enableRotate
+          enableDamping
+          dampingFactor={0.08}
+          rotateSpeed={0.6}
+        />
         <EffectComposer>
           <DepthOfField focusDistance={0.03} focalLength={0.03} bokehScale={1.4} height={320} />
           <Bloom intensity={1.14} luminanceThreshold={0.18} luminanceSmoothing={0.86} />

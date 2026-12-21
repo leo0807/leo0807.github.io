@@ -389,13 +389,8 @@ export function PortfolioHome({
 
           <section className="surface room-dock">
             <div className="room-dock__copy">
-              <p className="eyebrow">{locale === 'zh' ? '多房间工作室' : 'Multi-room studio'}</p>
-              <h2>{roomLabels[roomIndex] ?? roomLabels[1]}</h2>
-              <p className="muted">
-                {locale === 'zh'
-                  ? '这是 3D 头像的可见控制条。点击下面的按钮，或按 ← / → 和 1 / 2 / 3 在房间之间切换。'
-                  : 'A visible control strip for the 3D avatar. Use the buttons below or press ← / → and 1 / 2 / 3 to move through the rooms.'}
-              </p>
+              <span className="eyebrow">{locale === 'zh' ? '当前房间' : 'Current room'}</span>
+              <strong>{roomLabels[roomIndex] ?? roomLabels[1]}</strong>
             </div>
             <div className="room-dock__controls" role="tablist" aria-label="Room switcher">
               {roomLabels.map((label, index) => (

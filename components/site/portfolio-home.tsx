@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { HeroScene, RoomStudioStage } from '@/components/scene/hero-scene';
 import { Orbit } from '@/components/site/orbit';
 import { MusicPlayer } from '@/components/site/music-player';
+import { IntroOverlay } from '@/components/site/intro-overlay';
 import { ProjectCard } from '@/components/site/project-card';
 import { SectionHeading } from '@/components/site/section-heading';
 import type { BlogPost } from '@/content/blogs';
@@ -195,6 +196,7 @@ export function PortfolioHome({
 
   return (
     <main className={`page-shell page-shell--${presentationMode}`} data-presentation={presentationMode}>
+      <IntroOverlay locale={locale} />
       <HeroScene
         projects={featuredProjects}
         activeProject={activeProject}

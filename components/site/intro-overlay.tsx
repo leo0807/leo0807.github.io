@@ -11,6 +11,7 @@ export function IntroOverlay({ locale, replayToken = 0 }: IntroOverlayProps) {
   const [visible, setVisible] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [ready, setReady] = useState(false);
   const frameRef = useRef<number | null>(null);
   const hideTimerRef = useRef<number | null>(null);
   const runRef = useRef(0);
@@ -26,14 +27,14 @@ export function IntroOverlay({ locale, replayToken = 0 }: IntroOverlayProps) {
 
       setLeaving(false);
       setProgress(0);
+      setReady(false);
       setVisible(true);
 
       if (reducedMotion) {
         setProgress(100);
         hideTimerRef.current = window.setTimeout(() => {
           if (run !== runRef.current) return;
-          setLeaving(true);
-          hideTimerRef.current = window.setTimeout(() => setVisible(false), 420);
+          setReady(true);
         }, 260);
         return;
       }
@@ -49,9 +50,7 @@ export function IntroOverlay({ locale, replayToken = 0 }: IntroOverlayProps) {
         if (next < 1) {
           frameRef.current = window.requestAnimationFrame(tick);
         } else {
-          setLeaving(true);
-          window.sessionStorage.setItem('junxu-intro-seen', '1');
-          hideTimerRef.current = window.setTimeout(() => setVisible(false), 620);
+          setReady(true);
         }
       };
 
@@ -66,7 +65,8 @@ export function IntroOverlay({ locale, replayToken = 0 }: IntroOverlayProps) {
     };
   }, [replayToken]);
 
-  const skip = () => {
+  const enterHome = () => {
+    if (!ready) return;
     runRef.current += 1;
     if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
     if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
@@ -84,7 +84,7 @@ export function IntroOverlay({ locale, replayToken = 0 }: IntroOverlayProps) {
       <div className="intro-overlay__content">
         <div className="intro-overlay__topline">
           <span>JZ / 26</span>
-          <span>{locale === 'zh' ? '启动中' : 'Loading'}</span>
+          <span>{ready ? (locale === 'zh' ? '已准备' : 'Ready') : (locale === 'zh' ? '启动中' : 'Loading')}</span>
         </div>
         <div className="intro-overlay__title-wrap">
           <p className="intro-overlay__eyebrow">Full-stack AI engineer</p>
@@ -99,8 +99,8 @@ export function IntroOverlay({ locale, replayToken = 0 }: IntroOverlayProps) {
           </div>
           <div className="intro-overlay__meta">
             <span>{String(Math.round(progress)).padStart(3, '0')}%</span>
-            <button type="button" onClick={skip}>
-              {locale === 'zh' ? '跳过' : 'Skip'} <span aria-hidden="true">↗</span>
+            <button type="button" onClick={enterHome} disabled={!ready} className={ready ? 'intro-overlay__enter' : undefined}>
+              {ready ? (locale === 'zh' ? '进入首页' : 'Enter portfolio') : (locale === 'zh' ? '加载中' : 'Loading')} <span aria-hidden="true">↗</span>
             </button>
           </div>
         </div>

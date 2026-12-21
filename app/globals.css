@@ -335,6 +335,26 @@ img {
   color: #93f2d0;
 }
 
+.intro-overlay__meta button:disabled {
+  cursor: wait;
+  opacity: 0.42;
+}
+
+.intro-overlay__enter {
+  padding: 10px 14px !important;
+  border: 1px solid rgba(147, 242, 208, 0.42) !important;
+  border-radius: 999px;
+  background: rgba(147, 242, 208, 0.08) !important;
+  color: #f7f1e7 !important;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.intro-overlay__enter:hover {
+  border-color: rgba(143, 230, 255, 0.76) !important;
+  background: rgba(143, 230, 255, 0.14) !important;
+  transform: translateY(-2px);
+}
+
 .content-shell,
 .subpage-shell {
   position: relative;

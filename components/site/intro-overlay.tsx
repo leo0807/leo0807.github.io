@@ -1,59 +1,78 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type IntroOverlayProps = {
   locale: 'en' | 'zh';
+  replayToken?: number;
 };
 
-export function IntroOverlay({ locale }: IntroOverlayProps) {
+export function IntroOverlay({ locale, replayToken = 0 }: IntroOverlayProps) {
   const [visible, setVisible] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [progress, setProgress] = useState(0);
+  const frameRef = useRef<number | null>(null);
+  const hideTimerRef = useRef<number | null>(null);
+  const runRef = useRef(0);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const play = () => {
-      if (reducedMotion) return;
+      runRef.current += 1;
+      const run = runRef.current;
+      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+      if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
+
       setLeaving(false);
       setProgress(0);
       setVisible(true);
+
+      if (reducedMotion) {
+        setProgress(100);
+        hideTimerRef.current = window.setTimeout(() => {
+          if (run !== runRef.current) return;
+          setLeaving(true);
+          hideTimerRef.current = window.setTimeout(() => setVisible(false), 420);
+        }, 260);
+        return;
+      }
+
       const startedAt = performance.now();
       const duration = 1400;
-      let frame = 0;
 
       const tick = (now: number) => {
+        if (run !== runRef.current) return;
         const next = Math.min((now - startedAt) / duration, 1);
         setProgress(next * 100);
 
         if (next < 1) {
-          frame = window.requestAnimationFrame(tick);
+          frameRef.current = window.requestAnimationFrame(tick);
         } else {
           setLeaving(true);
           window.sessionStorage.setItem('junxu-intro-seen', '1');
-          window.setTimeout(() => setVisible(false), 620);
+          hideTimerRef.current = window.setTimeout(() => setVisible(false), 620);
         }
       };
 
-      frame = window.requestAnimationFrame(tick);
-      return () => window.cancelAnimationFrame(frame);
+      frameRef.current = window.requestAnimationFrame(tick);
     };
 
-    const replay = () => play();
-    window.addEventListener('portfolio:replay-intro', replay);
-
-    if (window.sessionStorage.getItem('junxu-intro-seen') !== '1') play();
+    if (replayToken > 0 || window.sessionStorage.getItem('junxu-intro-seen') !== '1') play();
 
     return () => {
-      window.removeEventListener('portfolio:replay-intro', replay);
+      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+      if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
     };
-  }, []);
+  }, [replayToken]);
 
   const skip = () => {
+    runRef.current += 1;
+    if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+    if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
     window.sessionStorage.setItem('junxu-intro-seen', '1');
     setLeaving(true);
-    window.setTimeout(() => setVisible(false), 420);
+    hideTimerRef.current = window.setTimeout(() => setVisible(false), 420);
   };
 
   if (!visible) return null;

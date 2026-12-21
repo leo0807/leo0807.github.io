@@ -4256,10 +4256,42 @@ html[data-locale='zh'] .topbar-links {
 .room-stage__viewer {
   cursor: grab;
   touch-action: none;
+  isolation: isolate;
 }
 
 .room-stage__viewer:active {
   cursor: grabbing;
+}
+
+.room-stage__hud {
+  position: absolute;
+  inset: 14px 16px auto;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  color: rgba(224, 242, 255, 0.62);
+  font-family: "SFMono-Regular", "Menlo", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.room-stage__hud span:first-child {
+  color: var(--cool);
+}
+
+.room-stage__hud span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  box-shadow: 0 0 12px var(--accent-soft);
+  animation: status-blink 1.8s ease-in-out infinite;
 }
 
 @media (max-width: 720px) {
@@ -4417,6 +4449,15 @@ html[data-locale='zh'] .topbar-links {
     bottom: 10px;
     padding: 6px 9px;
     font-size: 0.62rem;
+  }
+
+  .room-stage__hud {
+    inset: 11px 12px auto;
+    font-size: 0.55rem;
+  }
+
+  .room-stage__hud span:last-child {
+    display: none;
   }
 
   .room-dock {

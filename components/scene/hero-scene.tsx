@@ -760,10 +760,12 @@ type RoomSpec = {
   x: number;
 };
 
-function RoomPod({ room, active }: { room: RoomSpec; active: boolean }) {
+function RoomPod({ room, active, onSelect }: { room: RoomSpec; active: boolean; onSelect?: () => void }) {
   const sign = useRef<THREE.Mesh>(null);
   const glow = useRef<THREE.Mesh>(null);
   const screen = useRef<THREE.Mesh>(null);
+  const pod = useRef<THREE.Group>(null);
+  const hovered = useRef(false);
 
   useFrame((state, delta) => {
     if (sign.current) {
@@ -776,10 +778,27 @@ function RoomPod({ room, active }: { room: RoomSpec; active: boolean }) {
     if (screen.current) {
       screen.current.rotation.y = THREE.MathUtils.lerp(screen.current.rotation.y, active ? 0.02 : -0.04, 0.04);
     }
+    if (pod.current) {
+      const targetScale = hovered.current ? 1.025 : 1;
+      pod.current.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08);
+    }
   });
 
   return (
-    <group position={[room.x, -0.15, -0.9]}>
+    <group
+      ref={pod}
+      position={[room.x, -0.15, -0.9]}
+      onClick={(event) => {
+        event.stopPropagation();
+        onSelect?.();
+      }}
+      onPointerEnter={() => {
+        hovered.current = true;
+      }}
+      onPointerLeave={() => {
+        hovered.current = false;
+      }}
+    >
       <mesh position={[0, -1.95, -1.2]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[5.8, 9, 1, 1]} />
         <meshStandardMaterial color={active ? '#121a2a' : '#0e1520'} roughness={0.95} metalness={0.04} />
@@ -1223,8 +1242,17 @@ function MultiRoomStudio({
 
   return (
     <group ref={stage} position={[0, -0.1, -0.9]}>
-      {rooms.map((room) => (
-        <RoomPod key={room.id} room={room} active={room.id === currentRoom.id} />
+      {rooms.map((room, index) => (
+        <RoomPod
+          key={room.id}
+          room={room}
+          active={room.id === currentRoom.id}
+          onSelect={() => {
+            targetIndex.current = index;
+            onRoomIndexChange?.(index);
+            idleClock.current = 0;
+          }}
+        />
       ))}
 
       <group ref={chair} position={[currentRoom.x, -0.18, -0.56]}>

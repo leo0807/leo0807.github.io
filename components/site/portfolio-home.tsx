@@ -52,6 +52,7 @@ export function PortfolioHome({
   const [presentationMode, setPresentationMode] = useState<'editorial' | 'viz' | 'terminal'>('editorial');
   const [roomIndex, setRoomIndex] = useState(1);
   const [activeSection, setActiveSection] = useState('hero-intro');
+  const [introReplayToken, setIntroReplayToken] = useState(0);
   const vizProjects = safeFeaturedProjects.slice(0, 3);
 
   const sectionLinks = useMemo(
@@ -196,7 +197,7 @@ export function PortfolioHome({
 
   return (
     <main className={`page-shell page-shell--${presentationMode}`} data-presentation={presentationMode}>
-      <IntroOverlay locale={locale} />
+      <IntroOverlay locale={locale} replayToken={introReplayToken} />
       <HeroScene
         projects={featuredProjects}
         activeProject={activeProject}
@@ -229,7 +230,7 @@ export function PortfolioHome({
               <button
                 className="section-nav__replay"
                 type="button"
-                onClick={() => window.dispatchEvent(new Event('portfolio:replay-intro'))}
+                onClick={() => setIntroReplayToken((token) => token + 1)}
               >
                 {locale === 'zh' ? '重播片头' : 'Replay intro'} ↗
               </button>
@@ -384,6 +385,10 @@ export function PortfolioHome({
             </div>
             <div className="room-stage__viewer">
               <RoomStudioStage displayMode={presentationMode} roomIndex={roomIndex} onRoomIndexChange={setRoomIndex} />
+              <div className="room-stage__hud" aria-hidden="true">
+                <span>03D / LIVE</span>
+                <span>{locale === 'zh' ? '拖拽旋转 · 滚轮缩放' : 'Drag to rotate · Scroll to zoom'}</span>
+              </div>
             </div>
           </section>
 

@@ -13,31 +13,40 @@ export function IntroOverlay({ locale }: IntroOverlayProps) {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const alreadySeen = window.sessionStorage.getItem('junxu-intro-seen') === '1';
 
-    if (reducedMotion || alreadySeen) return;
+    const play = () => {
+      if (reducedMotion) return;
+      setLeaving(false);
+      setProgress(0);
+      setVisible(true);
+      const startedAt = performance.now();
+      const duration = 1900;
+      let frame = 0;
 
-    setVisible(true);
-    const startedAt = performance.now();
-    const duration = 1900;
-    let frame = 0;
+      const tick = (now: number) => {
+        const next = Math.min((now - startedAt) / duration, 1);
+        setProgress(next * 100);
 
-    const tick = (now: number) => {
-      const next = Math.min((now - startedAt) / duration, 1);
-      setProgress(next * 100);
+        if (next < 1) {
+          frame = window.requestAnimationFrame(tick);
+        } else {
+          setLeaving(true);
+          window.sessionStorage.setItem('junxu-intro-seen', '1');
+          window.setTimeout(() => setVisible(false), 620);
+        }
+      };
 
-      if (next < 1) {
-        frame = window.requestAnimationFrame(tick);
-      } else {
-        setLeaving(true);
-        window.sessionStorage.setItem('junxu-intro-seen', '1');
-        window.setTimeout(() => setVisible(false), 620);
-      }
+      frame = window.requestAnimationFrame(tick);
+      return () => window.cancelAnimationFrame(frame);
     };
 
-    frame = window.requestAnimationFrame(tick);
+    const replay = () => play();
+    window.addEventListener('portfolio:replay-intro', replay);
+
+    if (window.sessionStorage.getItem('junxu-intro-seen') !== '1') play();
+
     return () => {
-      window.cancelAnimationFrame(frame);
+      window.removeEventListener('portfolio:replay-intro', replay);
     };
   }, []);
 

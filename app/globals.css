@@ -534,6 +534,21 @@ html[data-theme='day'] .blog-detail__overview {
   text-transform: uppercase;
 }
 
+.section-nav__replay {
+  padding: 0;
+  border: 0;
+  color: var(--cool);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-nav__replay:hover {
+  color: var(--text);
+}
+
 .section-nav__rail {
   display: flex;
   flex-wrap: wrap;

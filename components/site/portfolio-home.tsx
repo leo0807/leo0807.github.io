@@ -226,6 +226,13 @@ export function PortfolioHome({
             <div className="section-nav__copy">
               <span className="section-nav__mark" aria-hidden="true">JZ / 26</span>
               <span className="section-nav__status">{locale === 'zh' ? '探索作品集' : 'Explore the portfolio'}</span>
+              <button
+                className="section-nav__replay"
+                type="button"
+                onClick={() => window.dispatchEvent(new Event('portfolio:replay-intro'))}
+              >
+                {locale === 'zh' ? '重播片头' : 'Replay intro'} ↗
+              </button>
             </div>
             <div className="section-nav__rail" role="navigation" aria-label={locale === 'zh' ? '页面章节导航' : 'Page sections'}>
               {sectionLinks.map((section, index) => {

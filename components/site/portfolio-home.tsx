@@ -271,6 +271,11 @@ export function PortfolioHome({
                   {content.hero.resumeChinese}
                 </button>
               </div>
+              <div className="hero-status-rail" aria-label={locale === 'zh' ? '当前状态' : 'Current status'}>
+                <span><i /> {locale === 'zh' ? '正在构建 AI 产品' : 'Building AI products'}</span>
+                <span>{projects.length.toString().padStart(2, '0')} {locale === 'zh' ? '个案例' : 'case studies'}</span>
+                <span>{skillsRadarGroups.length.toString().padStart(2, '0')} {locale === 'zh' ? '个系统域' : 'system domains'}</span>
+              </div>
               <Orbit locale={locale} />
             </div>
 
@@ -666,7 +671,7 @@ export function PortfolioHome({
                 <span className="signal-index">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{post.title}</h3>
                 <p>{post.summary}</p>
-                <Link className="text-link" href={localizedPath(locale, '/blog/')}>
+                <Link className="text-link" href={localizedPath(locale, `/blog/${post.slug}/`)}>
                   {content.blogIndex.action}
                 </Link>
               </article>

@@ -222,13 +222,8 @@ export function PortfolioHome({
 
           <section className="surface section-nav">
             <div className="section-nav__copy">
-              <p className="eyebrow">{locale === 'zh' ? '页面导航' : 'Page navigator'}</p>
-              <h2>{locale === 'zh' ? '快速跳转到关键章节' : 'Jump directly to key sections'}</h2>
-              <p className="muted">
-                {locale === 'zh'
-                  ? '这条导航会跟随你的浏览进度高亮当前章节，也能让整页更像一个被精心编辑过的作品集。'
-                  : 'This navigator highlights the current section as you scroll and keeps the page feeling intentionally composed.'}
-              </p>
+              <span className="section-nav__mark" aria-hidden="true">JZ / 26</span>
+              <span className="section-nav__status">{locale === 'zh' ? '探索作品集' : 'Explore the portfolio'}</span>
             </div>
             <div className="section-nav__rail" role="navigation" aria-label={locale === 'zh' ? '页面章节导航' : 'Page sections'}>
               {sectionLinks.map((section, index) => {

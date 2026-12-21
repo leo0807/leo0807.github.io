@@ -341,44 +341,52 @@ html[data-theme='day'] .blog-detail__overview {
 
 .section-nav {
   display: grid;
-  gap: 16px;
-  padding: 20px 22px;
-  border-radius: 30px;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 12px;
+  border-radius: 999px;
   position: sticky;
-  top: 14px;
+  top: 10px;
   z-index: 70;
   margin-bottom: 2px;
+  background: rgba(8, 13, 23, 0.62);
+  backdrop-filter: blur(22px) saturate(1.3);
 }
 
 .section-nav__copy {
-  display: grid;
-  gap: 8px;
-  max-width: 72ch;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
 }
 
-.section-nav__copy h2 {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  font-family:
-    "Space Grotesk",
-    "Avenir Next Condensed",
-    "Segoe UI",
-    sans-serif;
+.section-nav__mark {
+  color: var(--cool);
+  font-family: "SFMono-Regular", "Menlo", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.section-nav__status {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .section-nav__rail {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  justify-content: flex-end;
 }
 
 .section-nav__chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 8px 11px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
@@ -409,7 +417,7 @@ html[data-theme='day'] .blog-detail__overview {
 }
 
 .section-nav__chip strong {
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
@@ -1211,10 +1219,25 @@ html[data-theme='day'] .blog-detail__overview {
 }
 
 .hero-grid {
+  position: relative;
   grid-template-columns: 1.18fr 0.82fr;
   align-items: center;
   min-height: calc(100vh - 190px);
   gap: 28px;
+}
+
+.hero-grid::after {
+  content: 'INTERFACE / AI / MOTION';
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  color: rgba(147, 242, 208, 0.7);
+  font-family: "SFMono-Regular", "Menlo", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  pointer-events: none;
 }
 
 .hero-copy,
@@ -1353,6 +1376,7 @@ html[data-theme='day'] .blog-detail__overview {
   transform-origin: center bottom;
   animation: float-in 1.05s ease both;
   align-self: stretch;
+  min-height: 620px;
 }
 
 .hero-profile img {
@@ -1399,6 +1423,10 @@ html[data-theme='day'] .blog-detail__overview {
 .music-card,
 .contact-card {
   margin-top: 42px;
+}
+
+.projects-block {
+  scroll-margin-top: 92px;
 }
 
 .section-heading {
@@ -3422,6 +3450,11 @@ html[data-locale='zh'] .topbar-links {
     top: auto;
     padding: 16px;
     border-radius: 24px;
+    grid-template-columns: 1fr;
+  }
+
+  .section-nav__rail {
+    justify-content: flex-start;
   }
 
   .section-nav__rail {
